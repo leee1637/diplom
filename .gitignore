@@ -1,0 +1,11 @@
+.env
+*.log
+*.out
+backend/api
+backend/bin/
+frontend/node_modules/
+frontend/dist/
+company-portal/node_modules/
+company-portal/dist/
+coverdata.txt
+*.tsbuildinfo
