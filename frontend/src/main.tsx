@@ -205,13 +205,14 @@ function Login({
           <h2>Войдите в систему</h2>
           <p className="muted">Введите данные своей организации</p>
           <label>
-            Организация
+            Код организации (slug)
             <input
               value={org}
               onChange={(e) => setOrg(e.target.value)}
-                placeholder="Код организации"
+              placeholder="Например, demo"
               required
             />
+            <small className="field-note">Код задаётся при создании организации. Для демо-организации это <code>demo</code>.</small>
           </label>
           <label>
             Рабочая почта
@@ -875,7 +876,7 @@ function App() {
         <TicketModal onClose={() => setShowNew(false)} onSave={newTicket} />
       )}
       {showUser && (
-        <UserModal onClose={() => setShowUser(false)} onSave={createUser} />
+        <UserModal onClose={() => setShowUser(false)} onSave={createUser} orgSlug={orgSlug} />
       )}
       {selectedTicket && (
         <TicketDetailModal
@@ -1529,9 +1530,11 @@ function TicketModal({
 function UserModal({
   onClose,
   onSave,
+  orgSlug,
 }: {
   onClose: () => void;
   onSave: (v: UserForm) => Promise<void>;
+  orgSlug: string;
 }) {
   const [form, setForm] = useState<UserForm>({
       email: "",
@@ -1567,7 +1570,10 @@ function UserModal({
           <div>
             <span className="eyebrow">УЧЁТНЫЕ ЗАПИСИ</span>
             <h2>Добавить пользователя</h2>
-            <p>Передайте сотруднику временный пароль безопасным способом.</p>
+            <p>
+              Аккаунт будет создан в организации <b>{orgSlug}</b>. При входе сотрудник
+              укажет этот код организации, свою почту и заданный пароль.
+            </p>
           </div>
           <button type="button" className="icon-button" onClick={onClose}>
             <X size={19} />

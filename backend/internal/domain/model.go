@@ -1,8 +1,9 @@
 package domain
 
 import (
-	"github.com/golang-jwt/jwt/v5"
 	"time"
+
+	"github.com/golang-jwt/jwt/v5"
 )
 
 type Role string
@@ -45,6 +46,7 @@ type Ticket struct {
 	CreatedAt           time.Time `json:"createdAt"`
 	UpdatedAt           time.Time `json:"updatedAt"`
 }
+
 type Claims struct {
 	OrganizationID string `json:"org"`
 	Role           Role   `json:"role"`
